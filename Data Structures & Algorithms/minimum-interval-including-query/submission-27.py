@@ -1,0 +1,30 @@
+class Solution:
+    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:
+        n = len(queries)
+        m = len(intervals)
+        result = {}
+        intervals.sort(key = lambda x: x[0])
+        heap = []
+
+        # queries = sorted((idx, val) for val, idx in enumerate(queries))
+
+        i = 0
+
+        for q in sorted(queries):
+            while i < m and q > intervals[i][1]:
+                i += 1
+                continue
+
+            while i < m and q >= intervals[i][0]:
+                heapq.heappush(heap, (intervals[i][1] - intervals[i][0] + 1, i))
+                i += 1
+
+            # result[q] = -1
+                
+            while heap and q > intervals[heap[0][1]][1]:
+                # interval = intervals[heap[0][1]]
+                # if q > interval[1]:
+                heapq.heappop(heap)
+            result[q] = heap[0][0] if heap else -1
+
+        return [result[q] for q in queries]
