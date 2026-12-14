@@ -1,0 +1,36 @@
+class Solution:
+    def setZeroes(self, matrix: List[List[int]]) -> None:
+        ROWS = len(matrix)
+        COLS = len(matrix[0])
+        topRow = matrix[0][0]
+
+        def fillRow(baseRow):
+            for col in range(COLS):
+                matrix[baseRow][col] = 0
+
+        def fillCol(baseCol):
+            for row in range(ROWS):
+                matrix[row][baseCol] = 0
+
+        for col in range(COLS):
+            if matrix[0][col] == 0:
+                topRow = 0
+                break
+
+        for row in range(1, ROWS):
+            for col in range(COLS):
+                if matrix[row][col] == 0:
+                    matrix[row][0] = 0
+                    matrix[0][col] = 0
+
+        for row in range(1, ROWS):
+            if not matrix[row][0]:
+                fillRow(row)
+
+        for col in range(COLS):
+            if matrix[0][col] == 0:
+                fillCol(col)
+
+        if topRow == 0:
+            fillRow(0)
+
